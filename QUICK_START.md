@@ -1,84 +1,403 @@
-# Quick Start Guide
+# Quick Start Guide - Shoe Store Database Management System
 
-## Step 1: Database Setup
+## Prerequisites
 
-1. Make sure MySQL is running on your system
-2. Open MySQL command line or MySQL Workbench
-3. Run the schema file:
-   ```bash
-   mysql -u root -p < backend/database/schema.sql
-   ```
-   Or copy and paste the contents of `backend/database/schema.sql` into your MySQL client
+Before you begin, ensure you have the following installed on your system:
 
-## Step 2: Backend Setup
+- **Git** - [Download here](https://git-scm.com/)
+- **Node.js** (v14 or higher) - [Download here](https://nodejs.org/)
+- **MySQL Server** - [Download here](https://www.mysql.com/downloads/mysql/)
 
-1. Navigate to backend folder:
-   ```bash
-   cd backend
-   ```
+---
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+## Step 1: Clone the Repository
 
-3. Create `.env` file:
-   ```bash
-   # Copy the example and update with your MySQL credentials
-   DB_HOST=localhost
-   DB_USER=root
-   DB_PASSWORD=your_mysql_password
-   DB_NAME=shoe_store
-   PORT=5000
-   ```
+Choose the appropriate command for your operating system:
 
-4. Start the backend server:
-   ```bash
-   npm start
-   # Or for development with auto-reload:
-   npm run dev
-   ```
+### Windows (PowerShell or CMD)
+```powershell
+git clone https://github.com/praveennagu00-commits/dbms_project.git
+cd dbms_project
+```
 
-   You should see: `Server is running on port 5000`
+### macOS / Linux (Terminal)
+```bash
+git clone https://github.com/praveennagu00-commits/dbms_project.git
+cd dbms_project
+```
 
-## Step 3: Frontend Setup
+---
 
-1. Open a new terminal and navigate to frontend folder:
-   ```bash
-   cd frontend
-   ```
+## Step 2: Verify Prerequisites
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+### Check Node.js and npm Installation
 
-3. (Optional) Create `.env` file if backend is on different port:
-   ```bash
-   REACT_APP_API_URL=http://localhost:5000/api
-   ```
+**Windows (PowerShell or CMD):**
+```powershell
+node --version
+npm --version
+```
 
-4. Start the frontend:
-   ```bash
-   npm start
-   ```
+**macOS / Linux (Terminal):**
+```bash
+node --version
+npm --version
+```
 
-   The app will open automatically at `http://localhost:3000`
+### Check MySQL Installation
 
-## Step 4: Using the Application
+**Windows (PowerShell or CMD):**
+```powershell
+mysql --version
+```
 
-1. **Dashboard**: View store statistics
-2. **Products**: Manage shoe inventory
-3. **Customers**: Add and manage customers
-4. **Sales**: Create sales transactions
-5. **Suppliers**: Manage supplier information
-6. **Orders**: Place orders with suppliers
-7. **Employees**: Manage employee records
+**macOS / Linux (Terminal):**
+```bash
+mysql --version
+```
+
+---
+
+## Step 3: MySQL Setup
+
+### Step 3a: Ensure MySQL Server is Running
+
+**Windows:**
+- MySQL typically runs as a service. Check Services app or restart
+
+**macOS:**
+```bash
+# Using Homebrew
+brew services start mysql
+
+# Or manually
+mysql.server start
+```
+
+**Linux:**
+```bash
+sudo systemctl start mysql
+# or
+sudo service mysql start
+```
+
+### Step 3b: Initialize the Database
+
+Navigate to the backend directory and run the initialization script:
+
+**Windows (PowerShell or CMD):**
+```powershell
+cd backend\database
+node init-db.js
+cd ..\..
+```
+
+**macOS / Linux (Terminal):**
+```bash
+cd backend/database
+node init-db.js
+cd ../..
+```
+
+You should see:
+```
+✓ Connected to MySQL
+✓ Database schema created successfully!
+✓ Tables created: Products, Customers, Employees, Suppliers, Orders, Sales
+```
+
+---
+
+## Step 4: Environment Configuration
+
+### Create Backend .env File
+
+Create a file named `.env` in the `backend` folder:
+
+**File: `backend/.env`**
+```
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=shoestore
+PORT=5000
+```
+
+Replace `your_mysql_password` with your actual MySQL root password (leave empty if no password).
+
+### Create Frontend .env File
+
+Create a file named `.env` in the `frontend` folder:
+
+**File: `frontend/.env`**
+```
+REACT_APP_API_URL=http://localhost:5000/api
+```
+
+---
+
+## Step 5: Install Dependencies
+
+### Install Root Dependencies
+
+**Windows (PowerShell or CMD):**
+```powershell
+npm install
+```
+
+**macOS / Linux (Terminal):**
+```bash
+npm install
+```
+
+### Install Backend Dependencies
+
+**Windows (PowerShell or CMD):**
+```powershell
+cd backend
+npm install
+cd ..
+```
+
+**macOS / Linux (Terminal):**
+```bash
+cd backend
+npm install
+cd ..
+```
+
+### Install Frontend Dependencies
+
+**Windows (PowerShell or CMD):**
+```powershell
+cd frontend
+npm install
+cd ..
+```
+
+**macOS / Linux (Terminal):**
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+---
+
+## Step 6: Run the Application
+
+### Option A: Run Both Frontend and Backend Together (Recommended)
+
+From the root directory:
+
+**Windows (PowerShell or CMD):**
+```powershell
+npm start
+```
+
+**macOS / Linux (Terminal):**
+```bash
+npm start
+```
+
+You should see:
+```
+[0] Routes loaded successfully
+[0] Server is running on port 5000
+[0] ✓ Database connected successfully
+[1] Compiled successfully!
+[1] Local:            http://localhost:3000
+```
+
+### Option B: Run Backend and Frontend Separately
+
+**Terminal 1 - Backend:**
+
+**Windows:**
+```powershell
+cd backend
+npm start
+```
+
+**macOS / Linux:**
+```bash
+cd backend
+npm start
+```
+
+**Terminal 2 - Frontend (open a new terminal):**
+
+**Windows:**
+```powershell
+cd frontend
+npm start
+```
+
+**macOS / Linux:**
+```bash
+cd frontend
+npm start
+```
+
+---
+
+## Step 7: Access the Application
+
+Open your web browser and navigate to:
+```
+http://localhost:3000
+```
+
+---
+
+## Application Features
+
+### Dashboard
+- View store statistics and key metrics
+- See total products, customers, sales, and orders
+- View total revenue
+
+### Products
+- Browse all shoe inventory
+- Add new products
+- Update product information
+- Delete products
+
+### Customers
+- Manage customer database
+- Add new customers
+- Update customer information
+
+### Sales
+- Create and track sales transactions
+- View sales history
+
+### Suppliers
+- Manage supplier information
+- Add new suppliers
+- Update supplier details
+
+### Orders
+- Place orders with suppliers
+- Track order status
+
+### Employees
+- Manage employee records
+- Add new employees
+- Update employee information
+
+---
 
 ## Troubleshooting
 
-- **Database connection error**: Check your MySQL credentials in `.env` file
-- **Port already in use**: Change the PORT in backend `.env` file
-- **CORS errors**: Make sure backend is running on port 5000
-- **Module not found**: Run `npm install` in both backend and frontend directories
+### Database Connection Error
+**Error:** "Access denied for user 'root'@'localhost'"
+
+**Solution:**
+1. Check your MySQL password in `backend/.env`
+2. Verify MySQL is running
+3. Ensure the database user has correct permissions
+
+**Windows:**
+```powershell
+mysql -u root -p
+```
+
+**macOS / Linux:**
+```bash
+mysql -u root -p
+```
+
+### Port Already in Use
+
+**Windows:**
+```powershell
+Get-Process node | Stop-Process -Force
+```
+
+**macOS / Linux:**
+```bash
+lsof -i :5000
+kill -9 <PID>
+```
+
+### CORS Errors
+**Error:** "Access to XMLHttpRequest blocked by CORS policy"
+
+**Solution:** Ensure backend is running on port 5000 and `frontend/.env` has:
+```
+REACT_APP_API_URL=http://localhost:5000/api
+```
+
+### Module Not Found
+
+**Windows:**
+```powershell
+cd backend
+rm -r node_modules package-lock.json
+npm install
+cd ..
+```
+
+**macOS / Linux:**
+```bash
+cd backend
+rm -rf node_modules package-lock.json
+npm install
+cd ..
+```
+
+### MySQL Issues
+
+**macOS - Permission Denied:**
+```bash
+sudo mysql -u root -p
+```
+
+**Linux - Service not running:**
+```bash
+sudo systemctl start mysql
+```
+
+---
+
+## Production Build
+
+**Windows:**
+```powershell
+cd frontend
+npm run build
+```
+
+**macOS / Linux:**
+```bash
+cd frontend
+npm run build
+```
+
+---
+
+## Development Mode with Auto-Reload
+
+**Windows:**
+```powershell
+cd backend
+npm run dev
+```
+
+**macOS / Linux:**
+```bash
+cd backend
+npm run dev
+```
+
+---
+
+## Additional Resources
+
+- [Node.js Documentation](https://nodejs.org/en/docs/)
+- [React Documentation](https://react.dev/)
+- [Express.js Documentation](https://expressjs.com/)
+- [MySQL Documentation](https://dev.mysql.com/doc/)
+- [Git Documentation](https://git-scm.com/doc)
 
