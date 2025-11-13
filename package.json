@@ -1,0 +1,16 @@
+{
+  "name": "shoe-store",
+  "version": "1.0.0",
+  "description": "Full-stack Shoe Store E-commerce Application",
+  "private": true,
+  "scripts": {
+    "start": "concurrently \"npm --prefix backend start\" \"npm --prefix frontend start\"",
+    "dev": "concurrently \"npm --prefix backend run dev\" \"npm --prefix frontend start\"",
+    "backend": "npm --prefix backend start",
+    "frontend": "npm --prefix frontend start",
+    "backend:dev": "npm --prefix backend run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
